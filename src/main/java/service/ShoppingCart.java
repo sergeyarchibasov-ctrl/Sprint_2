@@ -1,6 +1,5 @@
 package service;
 
-import model.Apple;
 import model.Discountable;
 import model.Food;
 
@@ -8,6 +7,7 @@ public class ShoppingCart {
     private Food[] foods;
 
     public ShoppingCart(Food[] foods) {
+
         this.foods = foods;
 }
     public double getTotalWithoutDiscount() {
@@ -26,10 +26,8 @@ public class ShoppingCart {
         for (Food food : foods) {
             double total = food.getAmount() * food.getPrice();
 
-            if (food instanceof Discountable) {
-                double discount = ((Discountable) food).getDiscount();
+                double discount = food.getDiscount();
                 total = total - (total * discount / 100);
-            }
 
             sum += total;
         }
